@@ -1,0 +1,28 @@
+# CNNs for citrus diseases
+
+This project trains a convolutional neural network on citrus leaf images to classify healthy tissue from HLB (Huanglongbing). A companion script runs the exported TensorFlow SavedModel on a Raspberry Pi (for example flown over an orchard), scores each captured frame in a loop, and writes GPS-tagged CSV rows when diseased leaves are detected so locations can be mapped later.
+
+## Software & libraries
+
+- TensorFlow and Keras (the original notebook targeted `tensorflow==2.3.x` on Raspberry Pi Python 3.7).
+- OpenCV (`cv2`), NumPy.
+- scikit-learn for `LabelEncoder`, train/test split, and related utilities.
+- Jupyter, Matplotlib, and tqdm for the training notebook workflow.
+- On the Pi: `picamera` or `fswebcam` for capture; `gpsd` with Python `gps` bindings for fixes.
+- The trained weights live under `citrus_disease_model/` next to `DetectCitrusDisease.py`. The largest variable shard exceeds GitHub’s 100 MB file limit — use Git LFS (`git lfs install`) when cloning or pushing that folder.
+
+## Concepts
+
+- CNN image classification — conv layers on RGB leaves resized to 150×150 in the edge preprocessing path.
+- Supervised folders — labeled `healthy` vs `hlb` image directories feeding the notebook pipeline.
+- Data augmentation — ImageDataGenerator-style transforms during training as defined in the notebook.
+- Train/validation split — held-out evaluation before exporting the SavedModel.
+- SavedModel plus pickle — `tf.keras.models.load_model` on `citrus_disease_model/`; pickled label encoder beside it.
+- Edge loop — capture, normalize, softmax/argmax, then GPS read and CSV append only when the class is not `healthy`.
+
+## Hardware
+
+- Raspberry Pi (mounted on an airframe/over an orchard in the science-fair demo).
+- Pi Camera Module or a USB webcam (the script switches between `picamera` and `fswebcam` paths).
+- GPS receiver exposed through `gpsd` for latitude, longitude, and altitude on diseased hits.
+- Drone/airframe hardware is yours to provision; follow local regulations for flight and imaging.

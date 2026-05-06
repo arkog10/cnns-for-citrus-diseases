@@ -1,0 +1,2 @@
+# variables.data exceeds GitHub's 100MB per-file limit; use Git LFS when pushing.
+citrus_disease_model/variables/variables.data-* filter=lfs diff=lfs merge=lfs -text
