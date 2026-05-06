@@ -9,7 +9,7 @@ This project trains a convolutional neural network on citrus leaf images to clas
 - scikit-learn for `LabelEncoder`, train/test split, and related utilities.
 - Jupyter, Matplotlib, and tqdm for the training notebook workflow.
 - On the Pi: `picamera` or `fswebcam` for capture; `gpsd` with Python `gps` bindings for fixes.
-- The trained weights live under `citrus_disease_model/` next to `DetectCitrusDisease.py`. The largest variable shard exceeds GitHub’s 100 MB file limit — use Git LFS (`git lfs install`) when cloning or pushing that folder.
+- The trained weights live under `citrus_disease_model/` next to `DetectCitrusDisease.py`; the big shard is stored via **Git LFS** on GitHub. After cloning, run **`git lfs install`** once, then **`git lfs pull`** in the repo root so `variables.data-*` is the real checkpoint (not a tiny pointer file).
 
 ## Concepts
 
